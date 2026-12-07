@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>私のふるさと ゴルカ</title>
+
+    <style>
+        /* ===== 全体 ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Yu Gothic", "Meiryo", sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f7f6;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        h2 {
+            margin-top: 0;
+            padding-left: 12px;
+            border-left: 6px solid #2e8b57;
+            color: #2e8b57;
+        }
+
+        /* ===== ヘッダー ===== */
+        header {
+            padding: 40px 16px;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(135deg, #2e8b57, #1e5f8b);
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 2rem;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        /* ===== メイン ===== */
+        main {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        section {
+            margin-bottom: 32px;
+            padding: 24px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 写真の下の説明文 */
+        figure {
+            margin: 0;
+        }
+
+        figcaption {
+            margin-top: 6px;
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+        }
+
+        /* 写真と文章を横に並べる */
+        .media {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .media > * {
+            flex: 1;
+        }
+
+        /* 写真と文章を左右入れ替える */
+        .media.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .media img {
+            height: 300px;
+        }
+
+        /* 写真を並べる（ギャラリー） */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+        }
+
+        /* 縦に1列で並べるギャラリー */
+        .gallery.one-column {
+            grid-template-columns: 1fr;
+        }
+
+        .gallery img {
+            height: 200px;
+        }
+
+        .hero img {
+            height: 420px;
+        }
+
+        .weather {
+            margin-bottom: 32px;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            border-radius: 8px;
+        }
+
+        footer {
+            padding: 24px 16px;
+            text-align: center;
+            color: #fff;
+            background-color: #2e8b57;
+        }
+
+        /* ===== スマホ表示 ===== */
+        @media (max-width: 700px) {
+            .media,
+            .media.reverse {
+                flex-direction: column;
+            }
+
+            .hero img {
+                height: 240px;
+            }
+
+            header h1 {
+                font-size: 1.4rem;
+            }
+
+            section {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<header>
+    <h1>こんにちは！私のふるさとゴルカへようこそ 🌸🌍☺️</h1>
+    <p>今日は私の村についてご紹介いたします。</p>
+</header>
+
+<main>
+
+    <!-- 天気 -->
+    <div class="weather">
+        <a class="weatherwidget-io" href="https://forecast7.com/en/27d9884d63/gorkha/"
+           data-label_1="GORKHA" data-label_2="WEATHER" data-theme="original">GORKHA WEATHER</a>
+        <script>
+            !function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src='https://weatherwidget.io/js/widget.min.js';fjs.parentNode.insertBefore(js,fjs);}}(document,'script','weatherwidget-io-js');
+        </script>
+    </div>
+
+    <!-- 1. 私の村 -->
+    <section>
+        <h2>私の村</h2>
+        <figure class="hero">
+            <img src="images/gorkha-manaslu-road.jpg" alt="ゴルカの山と川と村の風景">
+            <figcaption>ゴルカの風景</figcaption>
+        </figure>
+        <p>
+            私の村は山のふもとにあります。自然が豊かで美しい場所です。
+            村の人々は親切で、素朴な性格を持っています。
+        </p>
+        <p>
+            また、私たちの村では伝統や文化を大切にしています。
+            昔から受け継がれてきた習慣や価値観は私たちの誇りであり、村のアイデンティティです。
+        </p>
+        <p>
+            さらに、私たちは「お客様は神様です」という気持ちを大切にしています。
+            訪れてくださる方々を心から歓迎し、温かくおもてなしすることを大切にしています。
+        </p>
+    </section>
+
+    <!-- 2. バルパック村 -->
+    <section>
+        <div class="media">
+            <figure>
+                <img src="images/barpak-village.jpg" alt="バルパック村">
+                <figcaption>バルパック村（昔の写真）</figcaption>
+            </figure>
+            <div>
+                <h2>バルパック村（BARPAK GAU）</h2>
+                <p>
+                    こちらはバルパック村の昔の写真です。
+                    2015年の大きな地震で、大きな被害を受けた場所として知られています。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ラプラク村 -->
+    <section>
+        <div class="media reverse">
+            <figure>
+                <img src="images/laprak-village-snow.jpg" alt="雪のラプラク村">
+                <figcaption>雪のラプラク村</figcaption>
+            </figure>
+            <div>
+                <h2>ラプラク村（LAPRAK GAU）</h2>
+                <p>
+                    これはゴルカ県のラプラク村です。この村は山の中にあり、
+                    ゴルカ県の中でも特に雪がたくさん降る地域です。
+                </p>
+                <p>
+                    また、2015年のネパール地震では、近くのバルパック村と同じように大きな被害を受けました。
+                    自然が豊かで、美しい村です。
+                </p>
+                <p>
+                    実は、ラプラク村とバルパック村は、グルン族の集落として知られています。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ゴルカの風景 -->
+    <section>
+        <h2>ゴルカの風景</h2>
+        <div class="gallery">
+            <figure>
+                <img src="images/rhododendron-himalaya.jpg" alt="ラリグラスとヒマラヤ">
+                <figcaption>ラリグラス（シャクナゲ）とヒマラヤ</figcaption>
+            </figure>
+            <figure>
+                <img src="images/chipleti.jpg" alt="チプレティ">
+                <figcaption>チプレティ（CHIPLETI）</figcaption>
+            </figure>
+            <figure>
+                <img src="images/manaslu-prayer-flags.jpg" alt="マナスル山とタルチョ">
+                <figcaption>マナスル山</figcaption>
+            </figure>
+            <figure>
+                <img src="images/gorkha-durbar.jpg" alt="ゴルカ・ダルバール">
+                <figcaption>ゴルカ・ダルバール（ゴルカ王宮）</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- 5. グルン族 -->
+    <section>
+        <h2>グルン族について</h2>
+        <div class="media">
+            <div class="gallery one-column">
+                <figure>
+                    <img src="images/gurung-dance-1.jpg" alt="伝統衣装のグルン族の女性たち">
+                </figure>
+                <figure>
+                    <img src="images/gurung-dance-2.jpg" alt="伝統衣装で踊るグルン族の女性たち">
+                </figure>
+            </div>
+            <div>
+                <p>
+                    グルン族（タム）は仏教を信仰しており、平和で清らかな人生を大切にしています。
+                    グルン族の人々は、仏陀が教えた道に従って生きようと努めています。
+                </p>
+                <p>
+                    そのため、仏様を敬いながら、毎年一度、自分たちの伝統的なお祭りである
+                    「タムロサル（Tamu Lhosar）」を祝います。
+                    タムロサルは、ネパールのグルン族が祝う新年のお祭りです。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 伝統的な食べ物 -->
+    <section>
+        <h2>私の村の伝統的な食べ物</h2>
+        <p>
+            これは私の村の伝統的な食べ物です。昔から多くの人に食べられてきたため、
+            私たちの村では大切に受け継がれています。
+        </p>
+        <div class="gallery">
+            <figure>
+                <img src="images/food-dhido-set.jpg" alt="ディロの定食">
+                <figcaption>ディロ（雑穀を練った主食）の定食</figcaption>
+            </figure>
+            <figure>
+                <img src="images/food-sel-roti.jpg" alt="セルロティ">
+                <figcaption>セルロティ（米粉の揚げパン）</figcaption>
+            </figure>
+            <figure>
+                <img src="images/food-tongba.jpg" alt="トンバ">
+                <figcaption>トンバ（キビのお酒）</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- 7. 地図 -->
+    <section class="map">
+        <h2>地図</h2>
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d28568648.418928724!2d86.02846405008516!3d29.064800443922657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e4!4m5!1s0x3995161248a1cb25%3A0x2439d540122eaac3!2zU2lyYW5jaG9rLCDjg43jg5Hjg7zjg6s!3m2!1d28.112183899999998!2d84.6441681!4m5!1s0x3541eda1e9848429%3A0xf60a729936398783!2z56aP5bKh5biC44CB56aP5bKh55yM!3m2!1d33.5901838!2d130.4016888!5e0!3m2!1sja!2sjp!4v1778830303226!5m2!1sja!2sjp"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="ゴルカ（シランチョク）から福岡までの地図"></iframe>
+    </section>
+
+    <!-- 8. さいごに -->
+    <section>
+        <h2>さいごに</h2>
+        <p>
+            私のふるさとは技術的にはあまり発展していませんが、豊かな自然に恵まれた美しい場所です。
+            もし時間があれば、ぜひ一度訪れてみてください。よろしくお願いいたします。
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    私のふるさと ゴルカ
+</footer>
+
+</body>
+</html>
